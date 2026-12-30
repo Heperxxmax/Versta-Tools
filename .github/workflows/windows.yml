@@ -1,0 +1,87 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}\src-tauri\target
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "1"
+      CARGO_PROFILE_RELEASE_STRIP: "debuginfo"
+      VERSTA_UPDATE_PUBLIC_KEY: ${{ vars.VERSTA_UPDATE_PUBLIC_KEY }}
+      VERSTA_UPDATE_ENDPOINT: ${{ vars.VERSTA_UPDATE_REPOSITORY && format('https://github.com/{0}/releases/latest/download/latest.json', vars.VERSTA_UPDATE_REPOSITORY) || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Versta SFTP/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          cache-on-failure: true
+      - run: npm run setup
+      - name: Build Terminal, SFTP and launcher
+        run: npm run dist
+      - name: Check packaged programs
+        id: packaged
+        shell: pwsh
+        run: |
+          foreach ($name in 'versta','versta-terminal','versta-sftp','versta-app') {
+            if (!(Test-Path "out/$name.exe")) { throw "Missing $name" }
+          }
+          & "$env:SystemRoot\System32\OpenSSH\ssh.exe" -V
+          if ($LASTEXITCODE) { throw 'OpenSSH unavailable' }
+      - name: Test native Terminal and PowerShell
+        run: cargo test --release --locked --manifest-path "Versta Terminal/src-tauri/Cargo.toml"
+      - name: Test SFTP
+        if: ${{ !cancelled() && steps.packaged.outcome == 'success' }}
+        working-directory: Versta SFTP
+        run: |
+          npx vitest run
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo test --release --locked --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+      - name: Save Windows build as a draft
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.VERSTA_RELEASE_TOKEN || github.token }}
+          VERSTA_UPDATE_REPOSITORY: ${{ vars.VERSTA_UPDATE_REPOSITORY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item 'out/installer/Versta-Setup.exe' 'VerstaApp-setup.exe'
+          Compress-Archive -Path 'out/*.exe' -DestinationPath 'VerstaApp-Windows-x64.zip'
+          $files = @('VerstaApp-setup.exe','VerstaApp-Windows-x64.zip')
+          $tag = "windows-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $repo = $env:GITHUB_REPOSITORY
+          if ($env:VERSTA_UPDATE_REPOSITORY -or $env:VERSTA_UPDATE_PUBLIC_KEY -or $env:TAURI_SIGNING_PRIVATE_KEY) {
+            if (!$env:VERSTA_UPDATE_REPOSITORY -or !$env:VERSTA_UPDATE_PUBLIC_KEY -or !$env:TAURI_SIGNING_PRIVATE_KEY) {
+              throw 'Set the update repository, public key and signing secret together.'
+            }
+            $repo = $env:VERSTA_UPDATE_REPOSITORY
+            $visibility = gh repo view $repo --json visibility --jq .visibility
+            if ($LASTEXITCODE -or $visibility -ne 'PUBLIC') { throw 'The update repository must be public.' }
+            $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+            $tag = "v$version"
+            ./scripts/sign-update.ps1 -Repository $repo -Target $env:CARGO_TARGET_DIR
+            $files += @('VerstaApp-update-x64.exe','latest.json')
+          }
+          Get-FileHash $files -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLowerInvariant())  $(Split-Path $_.Path -Leaf)"
+          } | Set-Content -Encoding ascii SHA256SUMS.txt
+          $target = if ($repo -eq $env:GITHUB_REPOSITORY) { @('--target', $env:GITHUB_SHA) } else { @() }
+          gh release create $tag --repo $repo --draft @target --title "Versta App $tag" --notes "For portable use, extract all four executables to one directory and run versta-app.exe." @files SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw 'Could not create the release draft.' }

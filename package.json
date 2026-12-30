@@ -1,0 +1,11 @@
+{
+  "name": "versta-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix \"Versta SFTP\"",
+    "start": "node scripts/build.mjs --run",
+    "build": "node scripts/build.mjs",
+    "dist": "node scripts/build.mjs --bundle"
+  }
+}

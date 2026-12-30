@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Versta App</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="launcher.js"></script>
+</head>
+<body>
+  <main>
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="0 0 352 256" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="sky-light" cy=".72" r=".82">
+            <stop class="glow"/>
+            <stop offset=".32" class="horizon"/>
+            <stop offset=".68" class="sky-middle"/>
+            <stop offset="1" class="sky-top"/>
+          </radialGradient>
+          <linearGradient id="ridge" x2="0.2" y2="1">
+            <stop class="ridge-light"/><stop offset=".55" class="ridge-dark"/><stop offset="1" stop-color="#191922"/>
+          </linearGradient>
+          <linearGradient id="hill" x2=".35" y2=".9">
+            <stop class="hill-light"/><stop offset=".8" class="near"/>
+          </linearGradient>
+          <filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="3"/></filter>
+        </defs>
+        <rect width="352" height="256" fill="url(#sky-light)"/>
+        <g class="night" fill="#eef2ff">
+          <path stroke="#e0e7ff" stroke-width="1.6" stroke-linecap="round" opacity=".8"
+            d="M22 72h0 M58 97h0 M84 45h0 M120 19h0 M49 53h0 M166 26h0 M218 17h0 M265 38h0 M308 18h0 M321 89h0 M271 115h0 M240 95h0 M94 117h0 M149 100h0 M199 143h0 M292 62h0"/>
+          <path stroke="#c7d5ff" stroke-linecap="round" opacity=".6"
+            d="M10 105h0 M33 46h0 M71 30h0 M93 15h0 M109 73h0 M31 91h0 M74 81h0 M125 90h0 M139 37h0 M183 10h0 M206 34h0 M232 70h0 M249 27h0 M284 88h0 M310 45h0 M331 32h0 M342 103h0 M312 122h0 M251 129h0 M108 136h0 M72 124h0 M162 145h0 M230 114h0"/>
+          <path d="M83 85l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z M280 49l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+          <path class="moon" d="M185 94a30 30 0 1 0 28 44 31 31 0 0 1-28-44Z"/>
+        </g>
+        <circle class="sun" r="44"/>
+        <path fill="url(#ridge)" d="M0 126Q45 125 118 160T220 170Q313 131 352 137V256H0Z"/>
+        <path fill="url(#hill)" d="M0 192C89 205 215 174 288 151Q318 142 352 143V256H0Z"/>
+        <path class="near" d="M0 148C96 161 105 205 264 208L352 213V256H0Z"/>
+        <path class="front" d="M0 184Q98 213 172 208C221 205 314 173 352 176V256H0Z"/>
+        <path fill="#101013" d="M0 229C90 193 186 235 352 197V256H0Z"/>
+        <rect width="352" height="256" filter="url(#grain)" opacity=".14"/>
+      </svg>
+    </div>
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="window-controls" role="group" aria-label="Window controls">
+        <button type="button" class="window-control" id="window-close" aria-label="Close window"></button>
+        <button type="button" class="window-control" id="window-minimize" aria-label="Minimize window"></button>
+      </div>
+    </header>
+    <h1>Versta App</h1>
+    <nav aria-label="Applications">
+      <button data-tool="sftp"><img src="sftp.svg" alt="" draggable="false">SFTP</button>
+      <button data-tool="terminal"><img src="terminal.png" alt="" draggable="false">Terminal</button>
+    </nav>
+    <output role="alert"></output>
+    <div id="update-status" role="status"></div>
+  </main>
+</body>
+</html>

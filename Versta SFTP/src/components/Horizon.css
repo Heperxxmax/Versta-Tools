@@ -1,0 +1,106 @@
+.horizon {
+  --sky: #7c424b;
+  --glow: #ffa464;
+  --ridge: #a75a46;
+  --hill: #69393e;
+  --front: #321f28;
+  --light: #ffde9e;
+  --position: translate(-50%, 14px) scale(1.55);
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 26% 74%, transparent);
+}
+.horizon[data-period='morning'] {
+  --sky: #837bb7;
+  --glow: #ffb198;
+  --ridge: #bd7d88;
+  --hill: #885775;
+  --front: #463452;
+  --light: #ffedc4;
+  --position: translate(-115%, 11px) scale(1.35);
+}
+.horizon[data-period='day'] {
+  --sky: #346697;
+  --glow: #a2e0ed;
+  --ridge: #568eaa;
+  --hill: #376b88;
+  --front: #1d3249;
+  --light: #fff7ce;
+  --position: translate(-50%, 0);
+}
+.horizon[data-period='night'] {
+  --sky: #202146;
+  --glow: #6563b0;
+  --ridge: #414477;
+  --hill: #30315a;
+  --front: #181a2e;
+  --light: #e9eaff;
+  --position: translate(0, 0);
+}
+.horizon-sky {
+  position: absolute;
+  inset: 0;
+  max-width: 1320px;
+  margin: auto;
+  background: var(--sky);
+  mask-image: linear-gradient(90deg, transparent, black 32% 68%, transparent);
+}
+.horizon-sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  mask-image: radial-gradient(ellipse at 50% 80%, black, transparent 70%);
+}
+.horizon-light {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--light);
+  transform: var(--position);
+}
+.horizon[data-period='night'] .horizon-light {
+  mask-image: radial-gradient(circle at 74% 31%, transparent 43%, black 46%);
+}
+.horizon-stars {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  color: #eef0ff;
+  box-shadow: -134px 9px, -105px 22px, -84px 4px, -57px 15px, -31px 1px,
+    -17px 19px, 42px 6px, 55px 24px, 72px 10px, 106px 3px, 143px 18px,
+    -330px 20px, -281px 7px, -214px 30px, -182px 2px, -160px 35px,
+    167px 33px, 214px 10px, 253px 24px, 318px 6px, 365px 30px;
+  opacity: 0;
+}
+.horizon[data-period='night'] .horizon-stars { opacity: 1; }
+.horizon-ridge, .horizon-sky::after, .horizon-ridge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ridge);
+  clip-path: polygon(0 60%, 19% 46%, 34% 64%, 42% 52%, 56% 74%, 67% 46%, 85% 63%, 100% 52%, 100% 100%, 0 100%);
+}
+.horizon-ridge::after {
+  background: var(--hill);
+  clip-path: polygon(0 74%, 32% 62%, 51% 87%, 72% 54%, 100% 86%, 100% 100%, 0 100%);
+}
+.horizon-sky::after {
+  background: var(--front);
+  clip-path: polygon(0 65%, 26% 74%, 43% 96%, 68% 71%, 100% 85%, 100% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon-sky, .horizon-sky::before, .horizon-sky::after, .horizon-light,
+  .horizon-stars, .horizon-ridge, .horizon-ridge::after {
+    transition: background-color 1s, transform 1s, opacity 1s;
+  }
+}

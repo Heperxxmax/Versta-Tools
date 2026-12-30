@@ -1,0 +1,38 @@
+{
+  "productName": "Versta App",
+  "identifier": "app.versta.launcher",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "title": "Versta App", "width": 352, "height": 416,
+      "visible": false, "resizable": false, "maximizable": false,
+      "decorations": false,
+      "theme": "Dark", "backgroundColor": "#101013"
+    }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'" }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "requireSignedVersion": true,
+      "windows": { "installMode": "quiet" }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"],
+        "displayLanguageSelector": false,
+        "sidebarImage": "installer/sidebar.bmp",
+        "headerImage": "installer/header.bmp",
+        "installerIcon": "icons/icon.ico",
+        "startMenuFolder": "Versta"
+      }
+    },
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "externalBin": ["binaries/versta-sftp", "binaries/versta-terminal", "binaries/versta"]
+  }
+}

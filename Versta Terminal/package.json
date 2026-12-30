@@ -1,0 +1,13 @@
+﻿{
+  "name": "versta-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/desktop.mjs dev",
+    "build": "node scripts/desktop.mjs build",
+    "app:dev": "node scripts/desktop.mjs dev",
+    "app:build": "node scripts/desktop.mjs build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml"
+  }
+}

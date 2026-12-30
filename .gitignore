@@ -1,0 +1,23 @@
+node_modules/
+target/
+src-tauri/binaries/
+src-tauri/gen/
+dist-ui/
+out/
+.DS_Store
+*.tsbuildinfo
+*.log
+.env
+
+# Local settings and signing files
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+desktop.ini

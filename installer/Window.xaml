@@ -1,0 +1,162 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Versta App" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Width="600" Height="552" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Foreground="#FAFAFD" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#25252B"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="15,8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Name="Surface" CornerRadius="9" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".83"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".65"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border Background="Transparent" Padding="0,8">
+            <StackPanel Orientation="Horizontal">
+              <Border Name="Box" Width="18" Height="18" CornerRadius="5" Background="#1B1B1F" VerticalAlignment="Center">
+                <Grid>
+                  <Border Name="CheckOutline" BorderBrush="#707078" BorderThickness="1" CornerRadius="5"/>
+                  <Border Name="CheckFill" Opacity="0" Background="White" CornerRadius="5"/>
+                  <Path Name="Tick" Opacity="0" Stroke="#141417" StrokeThickness="1.8"
+                        StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                        StrokeDashArray="11 11" Data="M4.6,9.3 L7.7,12.4 13.4,6.2"/>
+                </Grid>
+              </Border>
+              <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="CheckFill" Property="Opacity" Value="1"/>
+                <Setter TargetName="Tick" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="CheckOutline" Property="BorderBrush" Value="#A6A6AD"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="CheckOutline" Property="BorderBrush" Value="#C5C5CA"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border Background="#141417" CornerRadius="20">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="205"/>
+        <RowDefinition/>
+        <RowDefinition Height="80"/>
+      </Grid.RowDefinitions>
+      <Grid Name="Sky">
+        <Grid.Clip><RectangleGeometry Rect="0,0,600,205" RadiusX="20" RadiusY="20"/></Grid.Clip>
+        <Grid.Background>
+          <RadialGradientBrush Center=".74,.89" GradientOrigin=".74,.89" RadiusX=".78" RadiusY="1.22">
+            <GradientStop Color="#FFB384" Offset="0"/>
+            <GradientStop Color="#B46685" Offset=".21"/>
+            <GradientStop Color="#524581" Offset=".46"/>
+            <GradientStop Color="#242343" Offset=".75"/>
+            <GradientStop Color="#111222" Offset="1"/>
+          </RadialGradientBrush>
+        </Grid.Background>
+        <Canvas IsHitTestVisible="False">
+          <Canvas Name="Stars"/>
+          <Ellipse Name="Sun" Canvas.Left="406" Canvas.Top="87" Width="68" Height="68" Fill="#FFF1DA">
+            <Ellipse.Effect><DropShadowEffect ShadowDepth="0" Color="#FFCB89" BlurRadius="42" Opacity=".95"/></Ellipse.Effect>
+          </Ellipse>
+          <Path Fill="#553F64" Data="M0,130 L92,115 228,149 346,121 442,145 541,114 600,107 600,206 0,206Z"/>
+          <Path Fill="#342D50" Data="M0,141 Q73,116 160,134 T359,159 Q430,159 600,120 V206 H0Z"/>
+          <Path Fill="#24213A" Data="M0,152 Q106,137 280,158 T600,143 V206 H0Z"/>
+          <Path Fill="#141417" Data="M0,169 C146,141 224,192 376,172 S514,154 600,165 V206 H0Z"/>
+        </Canvas>
+        <StackPanel Name="Brand" Margin="36,52,0,0" HorizontalAlignment="Left">
+          <Canvas Width="42" Height="41" HorizontalAlignment="Left">
+            <Rectangle Canvas.Left="2" Canvas.Top="2" Width="27" Height="27" RadiusX="7" RadiusY="7" Stroke="White" StrokeThickness="4"/>
+            <Rectangle Canvas.Left="14" Canvas.Top="14" Width="27" Height="27" RadiusX="7" RadiusY="7" Fill="White" Stroke="#252441" StrokeThickness="3"/>
+          </Canvas>
+          <TextBlock Text="Versta App" FontSize="34" FontWeight="SemiBold" Margin="0,6,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,16,0">
+          <Button Name="Language" FontSize="12" Padding="10,5" Background="#550D0D18"/>
+          <Button Name="Close" Margin="8,0,0,0" Padding="9" Background="#550D0D18" AutomationProperties.Name="Close">
+            <Path Stroke="White" StrokeThickness="1.5" Data="M0,0 L10,10 M0,10 L10,0"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <StackPanel Name="Stage" Grid.Row="1" Margin="36,0">
+        <TextBlock Name="Heading" FontWeight="SemiBold" FontSize="23"/>
+        <TextBlock Name="Description" Foreground="#BCBCC6" Margin="0,6,0,21" TextWrapping="Wrap"/>
+        <StackPanel Name="Options">
+          <TextBlock Name="Location" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <DockPanel Height="40">
+            <Button DockPanel.Dock="Right" Name="Browse" Margin="9,0,0,0"/>
+            <Border Background="#202024" CornerRadius="9" Padding="12,0">
+              <TextBox Name="Folder" Background="Transparent" BorderThickness="0" IsReadOnly="True"
+                       VerticalContentAlignment="Center" Foreground="#E4E4ED" FontSize="13"/>
+            </Border>
+          </DockPanel>
+          <CheckBox Name="Links" IsChecked="True" Margin="0,12,0,0"/>
+        </StackPanel>
+        <Border Name="Progress" Height="6" Background="#34343B" CornerRadius="3" Visibility="Collapsed">
+          <Canvas ClipToBounds="True">
+            <Rectangle Name="ProgressSweep" Width="140" Height="6" RadiusX="3" RadiusY="3">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientStop Color="#00B78FAE" Offset="0"/>
+                  <GradientStop Color="#E4A9D4" Offset=".45"/>
+                  <GradientStop Color="#FFE6C9" Offset=".84"/>
+                  <GradientStop Color="#FFCF9D" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Canvas>
+        </Border>
+        <Border Name="Result" Background="#202024" CornerRadius="12" Padding="18" Visibility="Collapsed">
+          <DockPanel>
+            <Border Width="38" Height="38" Background="#E2F8EC" CornerRadius="19" Margin="0,0,14,0">
+              <Path Name="SuccessTick" Data="M0,8 L6,14 18,1" Stroke="#1C5839" StrokeThickness="2.5"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                    StrokeDashArray="12 12"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <StackPanel>
+              <TextBlock Text="Versta App" FontWeight="SemiBold"/>
+              <TextBlock Name="Destination" Foreground="#BCBCC6" FontSize="13" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <TextBlock Name="Error" Margin="0,12,0,0" FontSize="13" Foreground="#FFB0A3" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Border Name="Footer" Grid.Row="2" Padding="36,0">
+        <DockPanel VerticalAlignment="Center" LastChildFill="False">
+          <Button DockPanel.Dock="Right" Name="Action" Background="#FAFAFC" Foreground="#121216"
+                  Height="40" MinWidth="146" IsDefault="True"/>
+          <Button DockPanel.Dock="Right" Name="Cancel" Height="40" Margin="0,0,10,0"/>
+          <TextBlock Name="Version" Foreground="#A1A1AF" FontSize="12" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
